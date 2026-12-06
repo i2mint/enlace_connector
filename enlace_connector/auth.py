@@ -208,7 +208,9 @@ def auth_from_env(
             f"{have} is set but {missing} is not: set both (the platform origin and "
             "this connector's public URL), or neither for no auth."
         )
-    if mcp_path and audience.rstrip("/").endswith(mcp_path.rstrip("/")):
+    # A root mount ("/" or "") strips to "", which every string ends with: no guard.
+    suffix = (mcp_path or "").rstrip("/")
+    if suffix and audience.rstrip("/").endswith(suffix):
         raise ValueError(
             f"{AUDIENCE_ENV}={audience!r} ends in {mcp_path!r}: it is this "
             f"connector's base URL, and {mcp_path!r} is appended to it."
