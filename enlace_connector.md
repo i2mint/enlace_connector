@@ -1,4 +1,4 @@
-> built 2026-12-06 06:58 UTC from 2b59106 (main) · enlace_connector 0.0.1. Details: build_info.json
+> built 2026-12-06 17:09 UTC from 9d422f2 (main) · enlace_connector 0.0.1. Details: build_info.json
 
 # index.html.md
 
@@ -213,11 +213,8 @@ the spec’s `tools` as usual. Sampling needs a stateful session: set
 `stateless_http=False` on the spec, since a stateless request never sees the client’s
 capabilities.
 
-**Client support, checked 2026-10:** Claude’s MCP client (claude.ai, Desktop, mobile,
-Cowork, Claude Code) lists sampling among the MCP features it does not yet support
-([Build an MCP server for Claude](https://claude.com/docs/connectors/building/index)),
-so under Claude a wrapped tool runs on its fallback or offline today. Clients that do
-sample get it with no change. See `ir`’s `ir_10` note.
+**Client support, re-checked 2026-12-06 (docs only):** Claude’s connector docs still say Claude “doesn’t yet support these MCP features, so don’t build a feature that depends on them: Resource subscriptions; Sampling; …” for claude.ai, Desktop, mobile, Cowork and Claude Code alike
+([Build an MCP server for Claude](https://claude.com/docs/connectors/building/index)), so under Claude a wrapped tool runs on its fallback or offline today. How a sampling request would be approved on Claude’s side is not documented (there is nothing to approve while it is unsupported). The same page gives a tool-call limit of 240 seconds on claude.ai and Desktop, and `MCP_TOOL_TIMEOUT` for Claude Code. A live check with a deployed custom connector is still to do when the docs change (#25). Clients that do sample get it with no change. See `ir`’s `ir_10` note.
 
 ## Status
 
@@ -2465,9 +2462,11 @@ client’s model instead of a metered key: FastMCP exposes it as `ctx.sample`.
 This module turns that into the sync callable the tool’s seams take, and makes
 the tool degrade instead of fail when the client cannot sample.
 
-**Client support (checked 2026-10).** Claude’s own MCP client (claude.ai,
+**Client support (re-checked 2026-12-06, docs only).** Claude’s own MCP client (claude.ai,
 Desktop, mobile, Cowork, Claude Code) lists sampling among the features it does
-*not* yet support, so under Claude the tool runs on its fallback: a configured
+*not* yet support (its connector docs: “don’t build a feature that depends on them”; how
+a request would be approved is not documented; a tool call may take 240 s on claude.ai and
+Desktop, `MCP_TOOL_TIMEOUT` on Claude Code), so under Claude the tool runs on its fallback: a configured
 `prompt -> str` (a key, or `coact.resolve_llm()` on a developer machine), or
 no LLM at all (offline). Clients that advertise `sampling` get it with no code
 change. Re-check when Claude’s connector docs change. FastMCP 4’s 2026-07-28 protocol era removed server-initiated requests,
@@ -2745,7 +2744,7 @@ The usage-logging middleware for *spec*, or `[]` when it is switched off.
 
 # About this build
 
-This documentation was built on **2026-12-06 06:58 UTC** from commit <a href="https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0"><code>2b59106</code></a> on branch <code>main</code>, for **enlace_connector 0.0.1** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 17:09 UTC** from commit <a href="https://github.com/i2mint/enlace_connector/commit/9d422f2e3fab80969ab29e57926f8dc0bab200e1"><code>9d422f2</code></a> on branch <code>main</code>, for **enlace_connector 0.0.1** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -2754,7 +2753,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                                |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0"><code>2b591068f2d1afbaa128069f766f5dfc99d516e0</code></a> |
+| Commit              | <a href="https://github.com/i2mint/enlace_connector/commit/9d422f2e3fab80969ab29e57926f8dc0bab200e1"><code>9d422f2e3fab80969ab29e57926f8dc0bab200e1</code></a> |
 | Branch              | <code>main</code>                                                                                                                                              |
 | Tags at this commit | none                                                                                                                                                           |
 | Working tree        | clean                                                                                                                                                          |
@@ -2765,9 +2764,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                               |
 |--------------|-----------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/enlace_connector</code>                                                          |
-| Run          | <a href="https://github.com/i2mint/enlace_connector/actions/runs/47620398945">47620398945</a> |
+| Run          | <a href="https://github.com/i2mint/enlace_connector/actions/runs/47677220980">47677220980</a> |
 | Ref          | <code>refs/heads/main</code>                                                                  |
-| Event commit | <code>2b591068f2d1afbaa128069f766f5dfc99d516e0</code> (in the history of the built commit)    |
+| Event commit | <code>9d422f2e3fab80969ab29e57926f8dc0bab200e1</code> (in the history of the built commit)    |
 
 ## Tools
 
@@ -2798,7 +2797,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ```bash
 git clone https://github.com/i2mint/enlace_connector && cd enlace_connector
-git checkout 2b591068f2d1afbaa128069f766f5dfc99d516e0
+git checkout 9d422f2e3fab80969ab29e57926f8dc0bab200e1
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

@@ -209,11 +209,8 @@ the spec’s `tools` as usual. Sampling needs a stateful session: set
 `stateless_http=False` on the spec, since a stateless request never sees the client’s
 capabilities.
 
-**Client support, checked 2026-10:** Claude’s MCP client (claude.ai, Desktop, mobile,
-Cowork, Claude Code) lists sampling among the MCP features it does not yet support
-([Build an MCP server for Claude](https://claude.com/docs/connectors/building/index)),
-so under Claude a wrapped tool runs on its fallback or offline today. Clients that do
-sample get it with no change. See `ir`’s `ir_10` note.
+**Client support, re-checked 2026-12-06 (docs only):** Claude’s connector docs still say Claude “doesn’t yet support these MCP features, so don’t build a feature that depends on them: Resource subscriptions; Sampling; …” for claude.ai, Desktop, mobile, Cowork and Claude Code alike
+([Build an MCP server for Claude](https://claude.com/docs/connectors/building/index)), so under Claude a wrapped tool runs on its fallback or offline today. How a sampling request would be approved on Claude’s side is not documented (there is nothing to approve while it is unsupported). The same page gives a tool-call limit of 240 seconds on claude.ai and Desktop, and `MCP_TOOL_TIMEOUT` for Claude Code. A live check with a deployed custom connector is still to do when the docs change (#25). Clients that do sample get it with no change. See `ir`’s `ir_10` note.
 
 ## Status
 

@@ -557,11 +557,8 @@ must be safe to run twice up to its first LLM call). Reference the wrapped funct
 the spec’s <code class="docutils literal notranslate"><span class="pre">tools</span></code> as usual. Sampling needs a stateful session: set
 <code class="docutils literal notranslate"><span class="pre">stateless_http=False</span></code> on the spec, since a stateless request never sees the client’s
 capabilities.</p>
-<p><strong>Client support, checked 2026-10:</strong> Claude’s MCP client (claude.ai, Desktop, mobile,
-Cowork, Claude Code) lists sampling among the MCP features it does not yet support
-(<a class="reference external" href="https://claude.com/docs/connectors/building/index">Build an MCP server for Claude</a>),
-so under Claude a wrapped tool runs on its fallback or offline today. Clients that do
-sample get it with no change. See <code class="docutils literal notranslate"><span class="pre">ir</span></code>’s <code class="docutils literal notranslate"><span class="pre">ir_10</span></code> note.</p>
+<p><strong>Client support, re-checked 2026-12-06 (docs only):</strong> Claude’s connector docs still say Claude “doesn’t yet support these MCP features, so don’t build a feature that depends on them: Resource subscriptions; Sampling; …” for claude.ai, Desktop, mobile, Cowork and Claude Code alike
+(<a class="reference external" href="https://claude.com/docs/connectors/building/index">Build an MCP server for Claude</a>), so under Claude a wrapped tool runs on its fallback or offline today. How a sampling request would be approved on Claude’s side is not documented (there is nothing to approve while it is unsupported). The same page gives a tool-call limit of 240 seconds on claude.ai and Desktop, and <code class="docutils literal notranslate"><span class="pre">MCP_TOOL_TIMEOUT</span></code> for Claude Code. A live check with a deployed custom connector is still to do when the docs change (#25). Clients that do sample get it with no change. See <code class="docutils literal notranslate"><span class="pre">ir</span></code>’s <code class="docutils literal notranslate"><span class="pre">ir_10</span></code> note.</p>
 </section>
 <section id="status">
 <h2>Status<a class="headerlink" href="#status" title="Link to this heading">#</a></h2>
@@ -582,7 +579,7 @@ possible — see the <code class="docutils literal notranslate"><span class="pre
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 06:58 UTC from <a href="https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0">2b59106</a> (main) · enlace_connector 0.0.1 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 17:09 UTC from <a href="https://github.com/i2mint/enlace_connector/commit/9d422f2e3fab80969ab29e57926f8dc0bab200e1">9d422f2</a> (main) · enlace_connector 0.0.1 · <a href="about-this-build.html">about this build</a></p>
 
                 </article>
               

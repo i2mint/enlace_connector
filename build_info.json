@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-06T06:58:23Z",
+  "built_at": "2026-12-06T17:09:50Z",
   "package": {
     "name": "enlace_connector",
     "version": "0.0.1",
@@ -9,24 +9,24 @@
   },
   "git": {
     "available": true,
-    "commit": "2b591068f2d1afbaa128069f766f5dfc99d516e0",
-    "short_commit": "2b59106",
+    "commit": "9d422f2e3fab80969ab29e57926f8dc0bab200e1",
+    "short_commit": "9d422f2",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/enlace_connector",
-    "commit_url": "https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0",
+    "commit_url": "https://github.com/i2mint/enlace_connector/commit/9d422f2e3fab80969ab29e57926f8dc0bab200e1",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/enlace_connector",
-    "sha": "2b591068f2d1afbaa128069f766f5dfc99d516e0",
+    "sha": "9d422f2e3fab80969ab29e57926f8dc0bab200e1",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "47620398945",
-    "run_url": "https://github.com/i2mint/enlace_connector/actions/runs/47620398945",
+    "run_id": "47677220980",
+    "run_url": "https://github.com/i2mint/enlace_connector/actions/runs/47677220980",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -64,7 +64,7 @@
     "relation": "unknown",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/enlace_connector && cd enlace_connector\ngit checkout 2b591068f2d1afbaa128069f766f5dfc99d516e0\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/enlace_connector && cd enlace_connector\ngit checkout 9d422f2e3fab80969ab29e57926f8dc0bab200e1\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

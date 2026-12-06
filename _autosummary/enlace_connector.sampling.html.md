@@ -8,9 +8,11 @@ client’s model instead of a metered key: FastMCP exposes it as `ctx.sample`.
 This module turns that into the sync callable the tool’s seams take, and makes
 the tool degrade instead of fail when the client cannot sample.
 
-**Client support (checked 2026-10).** Claude’s own MCP client (claude.ai,
+**Client support (re-checked 2026-12-06, docs only).** Claude’s own MCP client (claude.ai,
 Desktop, mobile, Cowork, Claude Code) lists sampling among the features it does
-*not* yet support, so under Claude the tool runs on its fallback: a configured
+*not* yet support (its connector docs: “don’t build a feature that depends on them”; how
+a request would be approved is not documented; a tool call may take 240 s on claude.ai and
+Desktop, `MCP_TOOL_TIMEOUT` on Claude Code), so under Claude the tool runs on its fallback: a configured
 `prompt -> str` (a key, or `coact.resolve_llm()` on a developer machine), or
 no LLM at all (offline). Clients that advertise `sampling` get it with no code
 change. Re-check when Claude’s connector docs change. FastMCP 4’s 2026-07-28 protocol era removed server-initiated requests,

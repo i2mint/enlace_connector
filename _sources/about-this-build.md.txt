@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-06 06:58 UTC** from commit <a href="https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0"><code>2b59106</code></a> on branch <code>main</code>, for **enlace&#95;connector 0.0.1** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 17:09 UTC** from commit <a href="https://github.com/i2mint/enlace_connector/commit/9d422f2e3fab80969ab29e57926f8dc0bab200e1"><code>9d422f2</code></a> on branch <code>main</code>, for **enlace&#95;connector 0.0.1** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,7 +15,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0"><code>2b591068f2d1afbaa128069f766f5dfc99d516e0</code></a> |
+| Commit | <a href="https://github.com/i2mint/enlace_connector/commit/9d422f2e3fab80969ab29e57926f8dc0bab200e1"><code>9d422f2e3fab80969ab29e57926f8dc0bab200e1</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,9 +26,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/enlace&#95;connector</code> |
-| Run | <a href="https://github.com/i2mint/enlace_connector/actions/runs/47620398945">47620398945</a> |
+| Run | <a href="https://github.com/i2mint/enlace_connector/actions/runs/47677220980">47677220980</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>2b591068f2d1afbaa128069f766f5dfc99d516e0</code> (in the history of the built commit) |
+| Event commit | <code>9d422f2e3fab80969ab29e57926f8dc0bab200e1</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -59,7 +59,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ```bash
 git clone https://github.com/i2mint/enlace_connector && cd enlace_connector
-git checkout 2b591068f2d1afbaa128069f766f5dfc99d516e0
+git checkout 9d422f2e3fab80969ab29e57926f8dc0bab200e1
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
