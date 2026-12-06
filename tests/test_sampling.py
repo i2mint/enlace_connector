@@ -6,6 +6,7 @@ handler fails mid-call.
 """
 
 import asyncio
+import inspect
 
 import pytest
 
@@ -19,6 +20,11 @@ from enlace_connector.sampling import (  # noqa: E402
 )
 
 
+# FastMCP 4 negotiates the 2026-07-28 protocol by default, which has no back-channel
+# for server-initiated requests: a client that samples must connect in legacy mode.
+_LEGACY = {"mode": "legacy"} if "mode" in inspect.signature(Client).parameters else {}
+
+
 def search(query: str, limit: int = 3, *, llm=None) -> str:
     """Search the corpus; reformulate the query when an LLM is given."""
     q = llm(f"rewrite: {query}") if llm is not None else query
@@ -30,7 +36,7 @@ def _call(tool, args, **client_kwargs):
     server.tool(tool)
 
     async def go():
-        async with Client(server, **client_kwargs) as client:
+        async with Client(server, **{**_LEGACY, **client_kwargs}) as client:
             tools = await client.list_tools()
             result = await client.call_tool(tool.__name__, args)
             return tools, result
@@ -206,3 +212,10 @@ def test_a_stateless_server_does_not_sample():
     from enlace_connector.sampling import client_supports_sampling
 
     assert client_supports_sampling(Ctx()) is False
+
+
+@pytest.mark.skipif(not _LEGACY, reason="the 2026-07-28 protocol era is FastMCP 4's")
+def test_a_modern_protocol_client_runs_the_offline_path():
+    """No back-channel in the 2026-07-28 era: the tool answers offline, not with an error."""
+    _, out = _call(llm_tool(search), {"query": "cats"}, mode="auto", sampling_handler=_sampler())
+    assert out == "cats|3"
