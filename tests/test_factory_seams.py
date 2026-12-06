@@ -129,7 +129,9 @@ def test_rendered_server_runs_with_an_icon_object(hooks_module, monkeypatch):
     namespace: dict = {}
     exec(compile(render_server_py(spec), "server.py", "exec"), namespace)
     assert callable(namespace["app"])
-    assert namespace["SPEC"].icon == {"src": ICON, "mimeType": "image/png"}
+    icon = dict(namespace["SPEC"].icon)  # `mimeType` on mcp 1.x, `mime_type` on mcp 2.x
+    assert {icon.pop(k, None) for k in ("mimeType", "mime_type")} == {None, "image/png"}
+    assert icon == {"src": ICON}
 
 
 def test_a_factory_needing_arguments_says_so(hooks_module):

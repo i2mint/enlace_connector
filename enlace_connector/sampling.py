@@ -11,7 +11,8 @@ Desktop, mobile, Cowork, Claude Code) lists sampling among the features it does
 *not* yet support, so under Claude the tool runs on its fallback: a configured
 ``prompt -> str`` (a key, or ``coact.resolve_llm()`` on a developer machine), or
 no LLM at all (offline). Clients that advertise ``sampling`` get it with no code
-change. Re-check when Claude's connector docs change.
+change. Re-check when Claude's connector docs change. FastMCP 4's 2026-07-28 protocol era removed server-initiated requests,
+so a client that negotiates it cannot sample either (the tool runs on its fallback).
 
 - :func:`client_supports_sampling` — does this request's client advertise it?
 - :func:`sampling_llm` — a sync ``prompt -> str`` over ``ctx.sample``, to call
@@ -88,6 +89,8 @@ def client_supports_sampling(ctx: Any) -> bool:
     try:
         from mcp.types import ClientCapabilities, SamplingCapability
 
+        if getattr(ctx, "_is_modern_protocol", lambda: False)():
+            return False  # the 2026-07-28 protocol era has no server->client requests
         session = ctx.session
         if getattr(session, "_client_params", True) is None and not _stateless_noted:
             _stateless_noted = True
@@ -103,6 +106,27 @@ def client_supports_sampling(ctx: Any) -> bool:
     except (RuntimeError, AttributeError, ImportError):  # no session or API
         logger.debug("cannot tell whether the client samples", exc_info=True)
         return False
+
+
+async def _sample(ctx: Any, prompt: str, **kwargs: Any) -> Any:
+    """Ask the client's model one question: ``ctx.sample`` where FastMCP has it (3.x),
+    else the MCP session's ``create_message`` (FastMCP 4.x dropped ``Context.sample``).
+
+    Returns something with ``.text`` (3.x) or a ``CreateMessageResult`` (4.x), which
+    :func:`sampling_llm` reads the text from either way.
+    """
+    if hasattr(ctx, "sample"):
+        return await ctx.sample(prompt, **kwargs)
+    from mcp.types import SamplingMessage, TextContent
+
+    result = await ctx.session.create_message(
+        [SamplingMessage(role="user", content=TextContent(type="text", text=prompt))],
+        **kwargs,
+    )
+    content = result.content
+    if isinstance(content, list):  # a with-tools result may carry several blocks
+        content = next((c for c in content if getattr(c, "type", "") == "text"), None)
+    return getattr(content, "text", None)
 
 
 def sampling_llm(
@@ -140,7 +164,8 @@ def sampling_llm(
                 "sampling_llm was called on the event loop's thread; call it from "
                 "a worker thread (asyncio.to_thread), as llm_tool does"
             )
-        coro = ctx.sample(
+        coro = _sample(
+            ctx,
             prompt,
             system_prompt=system_prompt,
             max_tokens=max_tokens,
