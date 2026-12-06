@@ -71,6 +71,21 @@ def test_auth_from_env_passes_mcp_path_and_scopes():
     assert cfg["required_scopes"] == ["mcp:write"]
 
 
+@pytest.mark.parametrize("mcp_path", ["/", ""])
+def test_a_root_mount_accepts_any_audience(mcp_path):
+    cfg = A.auth_from_env(
+        {A.ISSUER_ENV: ORIGIN, A.AUDIENCE_ENV: BASE}, mcp_path=mcp_path
+    )
+    assert cfg["issuer"] == ORIGIN
+
+
+def test_a_non_root_mount_still_refuses_an_audience_that_ends_in_it():
+    with pytest.raises(ValueError, match="ends in"):
+        A.auth_from_env(
+            {A.ISSUER_ENV: ORIGIN, A.AUDIENCE_ENV: f"{BASE}/mcp"}, mcp_path="/mcp"
+        )
+
+
 @pytest.mark.parametrize("settings", [{}, {A.ISSUER_ENV: "", A.AUDIENCE_ENV: " "}])
 def test_auth_from_env_with_neither_is_unauthenticated(settings):
     assert A.auth_from_env(settings) is None
