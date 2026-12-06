@@ -13,7 +13,8 @@ Desktop, mobile, Cowork, Claude Code) lists sampling among the features it does
 *not* yet support, so under Claude the tool runs on its fallback: a configured
 `prompt -> str` (a key, or `coact.resolve_llm()` on a developer machine), or
 no LLM at all (offline). Clients that advertise `sampling` get it with no code
-change. Re-check when Claude’s connector docs change.
+change. Re-check when Claude’s connector docs change. FastMCP 4’s 2026-07-28 protocol era removed server-initiated requests,
+so a client that negotiates it cannot sample either (the tool runs on its fallback).
 
 - [`client_supports_sampling()`](#enlace_connector.sampling.client_supports_sampling) — does this request’s client advertise it?
 - [`sampling_llm()`](#enlace_connector.sampling.sampling_llm) — a sync `prompt -> str` over `ctx.sample`, to call

@@ -405,7 +405,8 @@ Desktop, mobile, Cowork, Claude Code) lists sampling among the features it does
 <em>not</em> yet support, so under Claude the tool runs on its fallback: a configured
 <code class="docutils literal notranslate"><span class="pre">prompt</span> <span class="pre">-&gt;</span> <span class="pre">str</span></code> (a key, or <code class="docutils literal notranslate"><span class="pre">coact.resolve_llm()</span></code> on a developer machine), or
 no LLM at all (offline). Clients that advertise <code class="docutils literal notranslate"><span class="pre">sampling</span></code> get it with no code
-change. Re-check when Claude’s connector docs change.</p>
+change. Re-check when Claude’s connector docs change. FastMCP 4’s 2026-07-28 protocol era removed server-initiated requests,
+so a client that negotiates it cannot sample either (the tool runs on its fallback).</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#enlace_connector.sampling.client_supports_sampling" title="enlace_connector.sampling.client_supports_sampling"><code class="xref py py-func docutils literal notranslate"><span class="pre">client_supports_sampling()</span></code></a> — does this request’s client advertise it?</p></li>
 <li><p><a class="reference internal" href="#enlace_connector.sampling.sampling_llm" title="enlace_connector.sampling.sampling_llm"><code class="xref py py-func docutils literal notranslate"><span class="pre">sampling_llm()</span></code></a> — a sync <code class="docutils literal notranslate"><span class="pre">prompt</span> <span class="pre">-&gt;</span> <span class="pre">str</span></code> over <code class="docutils literal notranslate"><span class="pre">ctx.sample</span></code>, to call

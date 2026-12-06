@@ -2,7 +2,7 @@
 
 # About this build
 
-This documentation was built on **2026-12-06 01:10 UTC** from commit <a href="https://github.com/i2mint/enlace_connector/commit/a64f2d361bbdd6510ad56acce28dae5233d80154"><code>a64f2d3</code></a> on branch <code>main</code>, for **enlace_connector 0.0.1** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 06:58 UTC** from commit <a href="https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0"><code>2b59106</code></a> on branch <code>main</code>, for **enlace_connector 0.0.1** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -11,7 +11,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                                |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/enlace_connector/commit/a64f2d361bbdd6510ad56acce28dae5233d80154"><code>a64f2d361bbdd6510ad56acce28dae5233d80154</code></a> |
+| Commit              | <a href="https://github.com/i2mint/enlace_connector/commit/2b591068f2d1afbaa128069f766f5dfc99d516e0"><code>2b591068f2d1afbaa128069f766f5dfc99d516e0</code></a> |
 | Branch              | <code>main</code>                                                                                                                                              |
 | Tags at this commit | none                                                                                                                                                           |
 | Working tree        | clean                                                                                                                                                          |
@@ -22,9 +22,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                               |
 |--------------|-----------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/enlace_connector</code>                                                          |
-| Run          | <a href="https://github.com/i2mint/enlace_connector/actions/runs/47591579054">47591579054</a> |
+| Run          | <a href="https://github.com/i2mint/enlace_connector/actions/runs/47620398945">47620398945</a> |
 | Ref          | <code>refs/heads/main</code>                                                                  |
-| Event commit | <code>a64f2d361bbdd6510ad56acce28dae5233d80154</code> (in the history of the built commit)    |
+| Event commit | <code>2b591068f2d1afbaa128069f766f5dfc99d516e0</code> (in the history of the built commit)    |
 
 ## Tools
 
@@ -55,7 +55,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ```bash
 git clone https://github.com/i2mint/enlace_connector && cd enlace_connector
-git checkout a64f2d361bbdd6510ad56acce28dae5233d80154
+git checkout 2b591068f2d1afbaa128069f766f5dfc99d516e0
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
