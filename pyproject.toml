@@ -37,7 +37,10 @@ Documentation = "https://i2mint.github.io/enlace_connector"
 serve = ["uvicorn"]
 # enlace_auth: the round-trip tests check every rendered allowlist key against its
 # real parser, so the mirror in deploy._non_canonical cannot drift with CI green.
-dev = ["pytest", "enlace_auth>=0.1.32"]
+# fastmcp<4: the suite is green on 3.x; on 4.x `Context.sample` is gone (sampling.py)
+# and icon dicts serialise as `mime_type`. Lift the bound with the suite green, together
+# with py2mcp's own 4.x support.
+dev = ["pytest", "enlace_auth>=0.1.32", "fastmcp>=3.2,<4"]
 
 # ============================================================================
 # LINTING / FORMATTING
